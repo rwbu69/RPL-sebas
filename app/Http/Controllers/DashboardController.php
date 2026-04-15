@@ -5,15 +5,24 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Auth;
 use App\Models\User;
+use App\Models\Kategori;
+use App\Models\Berita;
 use Hash;
 class DashboardController extends Controller
 {
     public function index(){
-        return view('backend.content.dashboard');
+        $totalBerita = Berita::count();
+        $totalKategori = Kategori::count();
+        $totalUser = User::count();
+
+        $latestBerita = Berita::with('kategori')->latest()->get()->take(5);
+        return view('backend.content.dashboard', compact('totalBerita', 'totalKategori', 'totalUser', 'latestBerita'));
     }
 
     public function profile(){
-        return view('backend.content.profile');
+        $id = Auth::guard('user')->user()->id;
+        $user = User::findOrFail($id);
+        return view('backend.content.profile', compact('user'));
     }
     public function resetPassword(){
         return view('backend.content.resetPassword');

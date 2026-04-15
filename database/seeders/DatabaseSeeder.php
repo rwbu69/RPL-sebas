@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Berita;
 use App\Models\Kategori;
+use App\Models\Page;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -34,6 +35,12 @@ class DatabaseSeeder extends Seeder
             'isi_berita' => 'Lorem Ipsum',
             'gambar_berita' => 'Jordan.jpg',
             'id_kategori' => '1',
+        ]);
+
+        Page::create([
+            'judul_page' => 'Lorem Ipsum',
+            'isi_page' => 'Lorem Ipsum',
+            'status_page' => 1,
         ]);
     }
 }

@@ -15,7 +15,7 @@ return new class extends Migration
             $table->integer('id_berita')->autoIncrement();
             $table->string('judul_berita');
             $table->longText('isi_berita');
-            $table->string('gambar_berita');// Menggunkan String Karena yang kita simpan nama dari gambar itu sendiri
+            $table->string('gambar_berita');
             $table->integer('id_kategori');
             $table->foreign('id_kategori')->references('id_kategori')->on('kategori');
             $table->timestamps();
