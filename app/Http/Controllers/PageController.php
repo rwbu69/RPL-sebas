@@ -2,46 +2,53 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Kategori;
-use Illuminate\Http\Request;
-use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\Page;
+use Illuminate\Http\Request;
+
 class PageController extends Controller
 {
-    public function index(){
+    public function index()
+    {
         $page = Page::all();
+
         return view('backend.content.page.index', compact('page'));
     }
 
-    public function tambah(){
+    public function tambah()
+    {
         return view('backend.content.page.tambah');
     }
 
-    public function prosesTambah(Request $request){
+    public function prosesTambah(Request $request)
+    {
         $validated = $request->validate([
             'judul_page' => 'required',
             'isi_page' => 'required',
             'status_page' => 'required',
         ]);
-        $page = new Page();
+        $page = new Page;
         $page->judul_page = $request->judul_page;
         $page->isi_page = $request->isi_page;
-        $page->status_page = $request->status_page;
+        $page->status_page = 1;
 
         try {
             $page->save();
-            return redirect(route('page.index'))->with('pesan',['success', 'Page berhasil ditambahkan']);
-        }catch (\Exception $e){
-            return redirect(route('page.index'))->with('pesan',['danger', 'Page gagal ditambahkan']);
+
+            return redirect(route('page.index'))->with('pesan', ['success', 'Page berhasil ditambahkan']);
+        } catch (\Exception $e) {
+            return redirect(route('page.index'))->with('pesan', ['danger', 'Page gagal ditambahkan']);
         }
     }
 
-    public function ubah($id_page){
+    public function ubah($id_page)
+    {
         $page = Page::findOrFail($id_page);
-        return view('backend.content.page.ubah',compact('page'));
+
+        return view('backend.content.page.ubah', compact('page'));
     }
 
-    public function prosesUbah(Request $request){
+    public function prosesUbah(Request $request)
+    {
         $validated = $request->validate([
             'id_page' => 'required',
             'judul_page' => 'required',
@@ -56,25 +63,28 @@ class PageController extends Controller
 
         try {
             $page->save();
-            return redirect(route('page.index'))->with('pesan',['success', 'Page berhasil diubah']);
-        }catch (\Exception $e){
-            return redirect(route('page.index'))->with('pesan',['danger', 'Page gagal diubah']);
+
+            return redirect(route('page.index'))->with('pesan', ['success', 'Page berhasil diubah']);
+        } catch (\Exception $e) {
+            return redirect(route('page.index'))->with('pesan', ['danger', 'Page gagal diubah']);
         }
     }
 
-    public function hapus($id_page){
+    public function hapus($id_page)
+    {
         $page = Page::findOrFail($id_page);
 
         try {
             $page->delete();
-            return redirect(route('page.index'))->with('pesan',['success', 'Page berhasil di hapus']);
-        }catch (\Exception $e){
-            return redirect(route('page.index'))->with('pesan',['danger', 'Page gagal dihapus']);
+
+            return redirect(route('page.index'))->with('pesan', ['success', 'Page berhasil di hapus']);
+        } catch (\Exception $e) {
+            return redirect(route('page.index'))->with('pesan', ['danger', 'Page gagal dihapus']);
         }
     }
-    public function exportPdf(){
-        $page = Page::all();
-        $pdf = PDF::loadView('backend.content.page.exportPdf', compact('page'));
-        return $pdf->download('page.pdf');
-    }
+    // public function exportPdf(){
+    //     $page = Page::all();
+    //     $pdf = PDF::loadView('backend.content.page.exportPdf', compact('page'));
+    //     return $pdf->download('page.pdf');
+    // }
 }

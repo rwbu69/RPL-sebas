@@ -61,6 +61,20 @@ Route::middleware('auth:user')->group(function () {
         Route::get('/page/hapus/{id}', [App\Http\Controllers\PageController::class, 'hapus'])->name('page.hapus');
 
         /*
+        |--------------------------------------------------------------------------
+        / MENU
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get('/menu', [App\Http\Controllers\MenuController::class, 'index'])->name('menu.index');
+        Route::get('/menu/tambah', [App\Http\Controllers\MenuController::class, 'tambah'])->name('menu.tambah');
+        Route::post('/menu/prosesTambah', [App\Http\Controllers\MenuController::class, 'prosesTambah'])->name('menu.prosesTambah');
+        Route::get('/menu/ubah/{id}', [App\Http\Controllers\MenuController::class, 'ubah'])->name('menu.ubah');
+        Route::post('/menu/prosesUbah', [App\Http\Controllers\MenuController::class, 'prosesUbah'])->name('menu.prosesUbah');
+        Route::get('/menu/hapus/{id}', [App\Http\Controllers\MenuController::class, 'hapus'])->name('menu.hapus');
+        Route::get('/menu/order/{idMenu}/{idSwap}', [App\Http\Controllers\MenuController::class, 'order'])->name('menu.order');
+
+        /*
         =========================================================================
         / USER
         =========================================================================
