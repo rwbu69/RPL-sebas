@@ -79,22 +79,25 @@
                         <div class="table-responsive">
                             <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
                                 <thead>
-                                <tr>
-                                    <th style="width: 90px;" class="text-center">Gambar Berita</th>
-                                    <th>Judul Berita</th>
-                                    <th>Kategori Berita</th>
-                                </tr>
+                                    <tr>
+                                        <th style="width: 90px;" class="text-center">Gambar Berita</th>
+                                        <th>Judul Berita</th>
+                                        <th>Kategori Berita</th>
+                                    </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($latestBerita as $row)
-                                    <tr>
-                                        <td class="text-center align-middle">
-                                            <img src="{{ route('storage', $row->gambar_berita) }}" alt="Gambar Berita" width="50" height="50" style="object-fit: cover; border-radius: 4px;">
-                                        </td>
-                                        <td>{{$row->judul_berita}}</td>
-                                        <td>{{$row->kategori->nama_kategori}}</td>
-                                    </tr>
-                                @endforeach
+                                    @foreach ($latestBerita as $row)
+                                        <tr>
+                                            <td class="text-center align-middle">
+                                                <img src="{{ route('storage', $row->gambar_berita) }}" alt="Gambar Berita"
+                                                    width="50" height="50"
+                                                    style="object-fit: cover; border-radius: 4px;">
+                                            </td>
+                                            <td>{{ $row->judul_berita }}</td>
+                                            <td>{{ $row->kategori->nama_kategori }}</td>
+                                            <td>{{ $row->total_views }}</td>
+                                        </tr>
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
